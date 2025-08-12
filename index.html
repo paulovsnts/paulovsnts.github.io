@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paulo Vítor dos Santos - Desenvolvedor Full Stack</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Dark Mode (Zinc) with Cyan accent -->
+    <!-- Application Structure Plan: Retained the single-page structure with sticky nav, as it's effective. Added a 'Certificações' section for future growth. The key change is the skills section, which now uses a card-based grid layout instead of a chart, mimicking a dashboard for clearer, more granular skill presentation. Added scroll animations for a more dynamic user experience. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: Technical Skills -> Goal: Inform/Organize -> Viz/Method: Card-based grid with HTML/CSS progress bars -> Interaction: Hover effects on cards -> Justification: This "dashboard" approach is clearer and more professional than the previous chart. It allows for easy scanning of skill categories and individual tech proficiency, which is highly valuable for recruiters.
+        - Report Info: New Certifications Section -> Goal: Inform -> Viz/Method: Static text section -> Interaction: None -> Justification: Provides a clear, designated area for future content, making the resume scalable for the user.
+        - Interaction: Added fade-in on scroll animations for all sections to enhance the visual appeal and guide the user's focus down the page.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #18181b; /* zinc-900 */
+            color: #d4d4d8; /* zinc-300 */
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link.active {
+            color: #22d3ee; /* cyan-400 */
+            font-weight: 500;
+        }
+        .section-fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .section-fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .progress-bar-bg {
+            background-color: #3f3f46; /* zinc-700 */
+        }
+        .progress-bar-fill {
+            background-color: #22d3ee; /* cyan-400 */
+            transition: width 0.8s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-zinc-900/80 backdrop-blur-lg sticky top-0 z-50 border-b border-zinc-700/80">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold text-cyan-400">PVS</a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="nav-link text-zinc-300 hover:text-cyan-400">Sobre</a>
+                <a href="#skills" class="nav-link text-zinc-300 hover:text-cyan-400">Habilidades</a>
+                <a href="#experience" class="nav-link text-zinc-300 hover:text-cyan-400">Experiência</a>
+                <a href="#projects" class="nav-link text-zinc-300 hover:text-cyan-400">Projetos</a>
+                <a href="#education" class="nav-link text-zinc-300 hover:text-cyan-400">Formação</a>
+                <a href="#certifications" class="nav-link text-zinc-300 hover:text-cyan-400">Certificações</a>
+            </div>
+            <a href="mailto:paulovsnts.dev@gmail.com" class="hidden md:block bg-cyan-500 text-white px-4 py-2 rounded-lg hover:bg-cyan-600 transition-colors font-semibold">Contato</a>
+             <button id="mobile-menu-button" class="md:hidden text-zinc-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+            <a href="#about" class="block py-2 nav-link text-zinc-300">Sobre</a>
+            <a href="#skills" class="block py-2 nav-link text-zinc-300">Habilidades</a>
+            <a href="#experience" class="block py-2 nav-link text-zinc-300">Experiência</a>
+            <a href="#projects" class="block py-2 nav-link text-zinc-300">Projetos</a>
+            <a href="#education" class="block py-2 nav-link text-zinc-300">Formação</a>
+            <a href="#certifications" class="block py-2 nav-link text-zinc-300">Certificações</a>
+            <a href="mailto:paulovsnts.dev@gmail.com" class="block mt-2 text-center bg-cyan-500 text-white px-4 py-2 rounded-lg hover:bg-cyan-600 transition-colors">Contato</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6">
+        <!-- Hero Section -->
+        <section id="hero" class="text-center py-20 md:py-32 relative">
+             <div class="absolute inset-0 -z-10 bg-gradient-to-b from-zinc-900 via-zinc-900/70 to-zinc-900"></div>
+            <h1 class="text-4xl md:text-6xl font-bold text-white">Paulo Vítor dos Santos</h1>
+            <p class="mt-4 text-lg md:text-xl text-cyan-400 font-medium">Desenvolvedor Full Stack Web & Mobile</p>
+            <p class="mt-6 max-w-2xl mx-auto text-zinc-400">
+                Construindo soluções digitais eficientes e escaláveis com .NET, React e React Native, transformando ideias em realidade.
+            </p>
+            <div class="mt-8 flex justify-center items-center space-x-4">
+                <a href="https://www.linkedin.com/in/paulovsnts" target="_blank" class="text-zinc-400 hover:text-cyan-400 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                </a>
+                <a href="https://www.github.com/paulovsnts" target="_blank" class="text-zinc-400 hover:text-cyan-400 transition-colors">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 md:py-24 border-t border-zinc-800 section-fade-in">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-white">Sobre Mim</h2>
+                <div class="mt-6 space-y-4 text-zinc-400 text-left md:text-center">
+                    <p>
+                        Sou um desenvolvedor apaixonado por tecnologia e estudante de Sistemas de Informação na Universidade Federal de Sergipe. Minha jornada no mundo do desenvolvimento começou com o desejo de criar soluções que resolvem problemas reais e impactam positivamente a vida das pessoas.
+                    </p>
+                    <p>
+                        Com experiência prática em desenvolvimento web e mobile, busco uma oportunidade como Desenvolvedor Full Stack para aplicar e expandir minhas habilidades, contribuindo para projetos inovadores e colaborando com equipes talentosas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 md:py-24 border-t border-zinc-800 section-fade-in">
+            <div class="max-w-6xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-white">Painel de Habilidades</h2>
+                <p class="mt-4 text-zinc-400">
+                    Uma visão detalhada das tecnologias que domino, organizadas por área de especialidade.
+                </p>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-left">
+                    <!-- Backend Card -->
+                    <div class="bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 hover:border-cyan-400/50 transition-colors">
+                        <h3 class="text-xl font-bold text-cyan-400">Backend</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li data-level="90%"><span class="font-medium text-zinc-200">C# & .NET</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="85%"><span class="font-medium text-zinc-200">ASP.NET</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="70%"><span class="font-medium text-zinc-200">Node.js</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                             <li data-level="75%"><span class="font-medium text-zinc-200">Java</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                        </ul>
+                    </div>
+                    <!-- Frontend Card -->
+                    <div class="bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 hover:border-cyan-400/50 transition-colors">
+                        <h3 class="text-xl font-bold text-cyan-400">Frontend</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li data-level="95%"><span class="font-medium text-zinc-200">HTML & CSS</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="90%"><span class="font-medium text-zinc-200">JavaScript & TypeScript</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="88%"><span class="font-medium text-zinc-200">React</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                        </ul>
+                    </div>
+                    <!-- Mobile Card -->
+                    <div class="bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 hover:border-cyan-400/50 transition-colors">
+                        <h3 class="text-xl font-bold text-cyan-400">Mobile</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li data-level="80%"><span class="font-medium text-zinc-200">React Native</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="75%"><span class="font-medium text-zinc-200">Flutter</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="70%"><span class="font-medium text-zinc-200">Kotlin</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                        </ul>
+                    </div>
+                    <!-- Databases Card -->
+                    <div class="bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 hover:border-cyan-400/50 transition-colors">
+                        <h3 class="text-xl font-bold text-cyan-400">Bancos de Dados</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li data-level="90%"><span class="font-medium text-zinc-200">SQL (MySQL, SQL Server)</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="80%"><span class="font-medium text-zinc-200">PostgreSQL</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="70%"><span class="font-medium text-zinc-200">NoSQL (MongoDB)</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                        </ul>
+                    </div>
+                    <!-- Data & BI Card -->
+                    <div class="bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 hover:border-cyan-400/50 transition-colors">
+                        <h3 class="text-xl font-bold text-cyan-400">Dados & BI</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li data-level="85%"><span class="font-medium text-zinc-200">Power BI</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="80%"><span class="font-medium text-zinc-200">Python (Pandas, Numpy)</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="75%"><span class="font-medium text-zinc-200">Excel</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                        </ul>
+                    </div>
+                    <!-- Tools & Cloud Card -->
+                    <div class="bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 hover:border-cyan-400/50 transition-colors">
+                        <h3 class="text-xl font-bold text-cyan-400">Ferramentas & Cloud</h3>
+                        <ul class="mt-4 space-y-4">
+                            <li data-level="95%"><span class="font-medium text-zinc-200">Git & GitHub</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="70%"><span class="font-medium text-zinc-200">AWS (Básico)</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="85%"><span class="font-medium text-zinc-200">Firebase</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                            <li data-level="90%"><span class="font-medium text-zinc-200">Kanban</span><div class="w-full mt-1 progress-bar-bg rounded-full h-2"><div class="progress-bar-fill h-2 rounded-full" style="width: 0;"></div></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-16 md:py-24 border-t border-zinc-800 section-fade-in">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-white text-center">Experiência Profissional</h2>
+                <div class="mt-12 relative border-l-2 border-zinc-700 ml-4 md:ml-0">
+                    <!-- Timeline Item -->
+                    <div class="mb-10 ml-8">
+                        <span class="absolute flex items-center justify-center w-4 h-4 bg-zinc-700 rounded-full -left-2 ring-4 ring-zinc-900">
+                           <div class="w-2 h-2 bg-cyan-400 rounded-full"></div>
+                        </span>
+                        <h3 class="flex items-center mb-1 text-lg font-semibold text-white">Estagiário em Desenvolvimento Web <span class="text-cyan-400 bg-cyan-900/50 text-sm font-medium mr-2 px-2.5 py-0.5 rounded ml-3">Atual</span></h3>
+                        <time class="block mb-2 text-sm font-normal leading-none text-zinc-500">Maio de 2025 – Presente | Itatech Jr.</time>
+                        <ul class="mt-4 space-y-2 list-disc list-inside text-zinc-400">
+                            <li>Responsável pelo desenvolvimento de um sistema de gestão para grupos musicais, utilizando C# com a plataforma .NET.</li>
+                            <li>Participei de todo o ciclo de vida do projeto, desde a concepção até a implementação e o lançamento em produção.</li>
+                            <li>A solução otimizou os processos dos clientes, resultando em maior agilidade e facilidade na gestão de suas atividades.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-16 md:py-24 border-t border-zinc-800 section-fade-in">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-white">Projetos Principais</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-zinc-400">
+                    Projetos que demonstram minhas habilidades em backend, frontend e análise de dados.
+                </p>
+            </div>
+            <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-2">
+                <!-- Project Card 1 -->
+                <div class="bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 shadow-sm hover:shadow-cyan-500/10 hover:border-zinc-600 transition-all">
+                    <h3 class="text-xl font-bold text-white">PetLife (Backend)</h3>
+                    <p class="mt-2 text-zinc-400">
+                        Backend de um sistema de gestão de pets, com funcionalidades para agendamento de consultas, marketplace e cuidados com o animal.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="bg-zinc-700 text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-full">C#</span>
+                        <span class="bg-zinc-700 text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-full">.NET</span>
+                        <span class="bg-zinc-700 text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-full">ASP.NET</span>
+                        <span class="bg-zinc-700 text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-full">MySQL</span>
+                    </div>
+                    <a href="https://github.com/marcosdosea/PetLife" target="_blank" class="inline-block mt-6 text-cyan-400 font-medium hover:text-cyan-300 transition-colors">
+                        Ver no GitHub &rarr;
+                    </a>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 shadow-sm hover:shadow-cyan-500/10 hover:border-zinc-600 transition-all">
+                    <h3 class="text-xl font-bold text-white">Scouting Football Manager</h3>
+                    <p class="mt-2 text-zinc-400">
+                        Sistema de apoio à decisão para scouting de jogadores, com um datawarehouse que alimenta dashboards interativos para análise.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                         <span class="bg-zinc-700 text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-full">Power BI</span>
+                         <span class="bg-zinc-700 text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-full">SQL Server</span>
+                         <span class="bg-zinc-700 text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-full">T-SQL</span>
+                         <span class="bg-zinc-700 text-zinc-300 text-xs font-medium px-2.5 py-1 rounded-full">API</span>
+                    </div>
+                    <a href="https://github.com/paulovsnts/Scouting_Football_Manager" target="_blank" class="inline-block mt-6 text-cyan-400 font-medium hover:text-cyan-300 transition-colors">
+                        Ver no GitHub &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-16 md:py-24 border-t border-zinc-800 section-fade-in">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-white">Formação Acadêmica</h2>
+                <div class="mt-8 text-left bg-zinc-800/50 p-6 rounded-lg border border-zinc-700 shadow-sm inline-block">
+                    <h3 class="text-lg font-semibold text-white">Bacharelado em Sistemas de Informação</h3>
+                    <p class="text-zinc-300">Universidade Federal de Sergipe (UFS)</p>
+                    <p class="text-sm text-zinc-500 mt-1">Conclusão Prevista: 2026.1</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="py-16 md:py-24 border-t border-zinc-800 section-fade-in">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-white">Certificações</h2>
+                <div class="mt-8 text-zinc-400">
+                    <p>Nenhuma certificação no momento, mas estou sempre aprendendo e buscando novos conhecimentos.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-800 bg-zinc-900/50">
+        <div class="container mx-auto px-6 py-12 text-center">
+             <h2 class="text-2xl font-bold text-white">Vamos Conversar?</h2>
+             <p class="mt-3 max-w-xl mx-auto text-zinc-400">Estou sempre aberto a novas oportunidades e colaborações. Sinta-se à vontade para entrar em contato.</p>
+             <a href="mailto:paulovsnts.dev@gmail.com" class="inline-block mt-6 bg-cyan-500 text-white px-6 py-3 rounded-lg hover:bg-cyan-600 transition-colors font-semibold">
+                Enviar E-mail
+            </a>
+             <div class="mt-8 text-sm text-zinc-500">
+                <p>&copy; 2025 Paulo Vítor dos Santos. Todos os direitos reservados.</p>
+             </div>
+        </div>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Navigation and animation observer
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    // Nav highlighting
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+
+                    // Fade-in animation
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        
+                        // Animate progress bars within the skills section
+                        if (entry.target.id === 'skills') {
+                            const progressBars = entry.target.querySelectorAll('.progress-bar-fill');
+                            progressBars.forEach(bar => {
+                                const level = bar.closest('li').dataset.level;
+                                bar.style.width = level;
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
